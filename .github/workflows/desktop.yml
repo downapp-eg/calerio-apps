@@ -1,6 +1,8 @@
 name: desktop
 on:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     strategy:
@@ -21,3 +23,14 @@ jobs:
           path: |
             dist/*.exe
             dist/*.dmg
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - run: gh release create desktop-v1 out/* --repo ${{ github.repository }} --title "Calerio desktop (unsigned)" --notes "Unsigned builds. Windows SmartScreen and macOS Gatekeeper will warn on first run."
+        env:
+          GH_TOKEN: ${{ github.token }}
