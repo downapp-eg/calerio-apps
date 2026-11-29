@@ -1,0 +1,5 @@
+{"name":"calerio-desktop","version":"1.0.0","description":"Calerio desktop app","main":"main.js","author":"Calerio","license":"UNLICENSED",
+"scripts":{"dist":"electron-builder --publish never"},
+"devDependencies":{"electron":"^33.0.0","electron-builder":"^25.0.0"},
+"build":{"appId":"app.calerio.desktop","productName":"Calerio","directories":{"buildResources":"."},
+"win":{"target":["nsis"],"icon":"icon.png"},"mac":{"target":["dmg"],"category":"public.app-category.business","identity":null},"linux":{"target":["AppImage"]}}}
